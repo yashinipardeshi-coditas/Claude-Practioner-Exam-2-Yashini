@@ -1,0 +1,63 @@
+SESSION 2 - Requirements drafting
+=================================
+
+[User]
+Go through the scenario.md and decisions.md file and write a detailed requirements.md file having project, overview, scope, functional and nn-functional requirements, exceptance citeria, constrains, if there are any questions ask them along with suitable options
+
+[Claude]
+Read the repo. The files are actually named scenario.txt and decission.md (no scenario.md / decisions.md).
+- scenario.txt: problem statement - when a production system goes down, teams need to coordinate people, understand what's broken, communicate updates, track actions, and document what happened. Submission rules: push session exports progressively (sess1, sess2...), add aniruddha-coditas as collaborator, DM the repo link, do not send exports in chat, send final link within 75 minutes.
+- decission.md: Full-stack web app; React + Node/Express + SQLite; features = incident lifecycle & severity + postmortem generator; seeded user picker, no auth; template-based postmortem; deliverables Requirements.md + README + tests. Everything else (roles/responders, affected services, timeline/status updates, action items, real-time, AI) out of scope.
+
+Found a conflict: the postmortem is "template-based from timeline" but timeline/status updates are out of scope. Asked four questions.
+
+[Claude - questions asked with options]
+1. Postmortem input?
+   - Auto status-change log (Recommended)
+   - Incident fields only
+   - Free-text notes on resolve
+2. Severity scale?
+   - SEV1-SEV4 (Recommended)
+   - P0-P3
+   - Critical/High/Medium/Low
+3. Lifecycle states?
+   - Open > Investigating > Mitigated > Resolved (Recommended)
+   - Open > Resolved
+   - Open > Investigating > Identified > Monitoring > Resolved
+4. Filename?
+   - requirements.md (Recommended)
+   - Requirements.md
+
+[User answers]
+1. Auto status-change log
+2. SEV1-SEV4
+3. Open > Investigating > Mitigated > Resolved
+4. Requirements.md
+
+[Claude]
+Wrote Requirements.md with: Project, Overview, Scope, Functional Requirements (FR-1..FR-24), Non-Functional Requirements (NFR-1..NFR-11), Acceptance Criteria (AC-1..AC-12), Constraints, Assumptions, Decisions Log, Future Work.
+Noted my own additions: reopen rule (FR-8), and the gap between the narrow scope and the full problem statement. Reminded: file not yet committed; session exports, collaborator and repo-link DM still outstanding.
+
+----------------------------------------------------------------
+
+[User]
+If there is any feature out of scope for this scenario remove it also if there are feature critical to implement list them
+
+[Claude]
+Updated Requirements.md.
+Removed as beyond the problem statement: reopen rule (Resolved is now terminal); status/severity filtering (and its AC and API query params); postmortem copy/download (view-only; AC removed); extra active-incident styling; performance target; accessibility NFR; timestamp NFR; 1024px width requirement; reopen/deletion assumptions; the old "Out of scope" list and the "no out-of-scope features" constraint.
+
+Listed critical features not covered by current scope (section 3):
+- Responders and roles (e.g. incident commander) - coordinate people
+- Affected services and impact - understand what's broken
+- Status updates / timeline - communicate updates
+- Action item tracking - track actions
+These were excluded by the Round 2 decision. Recommended adding them in minimal form; this needs user approval because it reverses that decision. Asked whether to move them into scope.
+
+----------------------------------------------------------------
+
+[User]
+add all the conversations in this session in conversation folder with file session2.txt
+
+[Claude]
+conversations/ was empty. Wrote this transcript to conversations/session2.txt (reconstructed from the session's messages; tool output and internal reasoning omitted).

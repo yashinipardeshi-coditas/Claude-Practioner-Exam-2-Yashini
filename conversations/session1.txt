@@ -1,0 +1,137 @@
+SESSION 1 - CONVERSATION TRANSCRIPT
+===================================
+Working directory: /home/coditas/Claude-Practioner-Exam-2-Yashini
+Note: tool calls are summarized in [brackets]. System context is omitted.
+
+
+-----------------------------------------------------------------------
+USER
+-----------------------------------------------------------------------
+THere is a scenario given in the scenario.txt file and you are supposed to build a project. Go through the scenario.txt given analyze it thourouly and ask all the required questions we the suited options provided before writing Requirements.md or any other file. Do not start to code yet.
+
+
+-----------------------------------------------------------------------
+CLAUDE
+-----------------------------------------------------------------------
+[Read scenario.txt]
+
+scenario.txt content:
+  Create a product to solve this problem statement:
+  When a production system goes down, engineering teams need to coordinate people, understand what's broken, communicate updates, track actions, and document what happened.
+
+  This evaluation is intended to evaluate your claude code steering skills, what you grasped in the sessions and to check whether you are able to follow it well.
+
+  please ensure to have all your session exports to be pushed to the repository in a progressive manner (sess1, sess2.. etc).
+
+  any submissions without conversations will automatically be marked fail.
+
+  add aniruddha as a collaborator to your repository (aniruddha-coditas) and DM him the link to your repository.
+
+  do NOT send your session exports in chat.
+
+  you MUST send your final repo links in 75 minutes from evaluation start, any delays will be marked FAIL.
+
+[Asked clarifying questions with options. The first attempt with 6 questions was rejected (max 4 per call), so it was split into two calls.]
+
+Questions asked and answers given:
+
+Q1. What kind of product should we build for incident management?
+    Options: Full-stack web app (Recommended) / Frontend-only SPA / CLI tool / Slack-style bot + API
+    ANSWER: Full-stack web app
+
+Q2. Which tech stack?
+    Options: React + Node/Express + SQLite (Recommended) / React + FastAPI + SQLite / Next.js full-stack + SQLite / Plain HTML/JS + Flask
+    ANSWER: React + Node/Express + SQLite
+
+Q3. Which features should be in scope? (multi-select)
+    Options: Incident lifecycle & severity / Roles & responders / Affected services & impact / Timeline & status updates
+    ANSWER: Incident lifecycle & severity
+
+Q4. Which additional features? (multi-select)
+    Options: Action item tracking / Postmortem generator / Real-time updates / AI assistance
+    ANSWER: Postmortem generator
+
+Q5. Authentication and users?
+    Options: Simple user picker, no auth (Recommended) / Email/password login / Role-based access
+    ANSWER: Simple user picker, no auth
+
+Q6. Deliverables beyond the code (given the 75-minute limit)?
+    Options: Requirements.md + README + tests (Recommended) / Requirements.md + README only / Add Docker setup
+    ANSWER: Requirements.md + README + tests
+
+Claude's summary after round 1:
+  Your answers so far: full-stack web app, React + Express + SQLite, a user picker with no auth, and docs plus tests. For features you picked only "Incident lifecycle & severity" and "Postmortem generator". The problem statement also names coordinating people, understanding what's broken, communicating updates and tracking actions. I'd like to confirm that scope before writing anything.
+
+Follow-up questions (round 2):
+
+Q7. Your selection leaves out people coordination, affected services, timeline/updates and action items, which the problem statement lists. How should I handle them?
+    Options: Include all of them, kept simple (Recommended) / Only what I selected / Add timeline & action items only
+    ANSWER: Only what I selected
+
+Q8. Should the postmortem draft use AI (Claude API) or be template-based?
+    Options: Template-based from timeline (Recommended) / Claude-generated
+    ANSWER: Template-based from timeline
+
+Claude's closing message for this turn:
+  I've asked everything I need. These are the decisions, and I haven't written any files yet.
+
+  | Area         | Decision |
+  | Product      | Full-stack web app for incident management |
+  | Stack        | React frontend, Node/Express backend, SQLite |
+  | Features     | Incident lifecycle with severity (SEV1-4) and status transitions, plus a postmortem generator |
+  | Out of scope | Responders and roles, affected services, status updates, action items, real-time updates, AI assistance |
+  | Postmortem   | Template-based and built from the incident's recorded history, with no API key and no AI |
+  | Users        | Seeded users picked from a dropdown, with no authentication |
+  | Deliverables | Requirements.md, README.md and automated tests |
+
+  - Timeline source: Without a separate timeline feature, I'd have the postmortem use an automatic log of status and severity changes. Each entry would record who made the change and when.
+  - Postmortem fields: I'd add root cause, impact summary and lessons learned as free-text fields on the incident.
+  - Other requirements: The submission also needs session exports (sess1, sess2, ...) pushed progressively to the repo. It needs aniruddha-coditas added as a collaborator, and the repo link sent to them in a DM within 75 minutes. You'd handle those yourself.
+
+  Should I go ahead and write Requirements.md from these decisions? I'll stop there and won't start coding until you've reviewed it.
+
+
+-----------------------------------------------------------------------
+USER
+-----------------------------------------------------------------------
+create a decission.md file note all the questions and my answers in that
+
+
+-----------------------------------------------------------------------
+CLAUDE
+-----------------------------------------------------------------------
+[Created decission.md containing all 8 questions, the options offered, the answers, and a summary table.]
+
+I created decission.md with all 8 questions, the options offered and your answers. They're grouped into the first round and the scope/postmortem follow-up. It ends with a summary table of the decisions. I haven't committed it.
+
+
+-----------------------------------------------------------------------
+USER
+-----------------------------------------------------------------------
+Write a README.md for the project include the required steps, prerequisites, usage examples, environment variable and preoject struture
+
+
+-----------------------------------------------------------------------
+CLAUDE
+-----------------------------------------------------------------------
+[Created README.md covering features, tech stack, prerequisites, setup, running, tests, environment variables, usage examples (UI and curl), API overview, project structure and troubleshooting.]
+
+I wrote README.md. It covers prerequisites (Node 18+, npm, Git; no API key), setup and run steps, the test commands, environment variables, usage examples, an API table, the project structure and troubleshooting. I haven't committed it.
+
+  - Not built yet: The README describes the planned project, and a note at the top says so. The folder layout, ports (4000 and 5173), endpoints, `npm run seed` and the .env variables are my proposals. I'll need to keep them in sync when we build, or edit the README to match.
+  - Existing README: The tool reported "updated", so a README.md may already have existed and been overwritten. Git status at the start showed only scenario.txt as untracked, so nothing tracked was lost.
+  - Requirements.md: The README links decission.md and lists Requirements.md, which doesn't exist yet.
+
+
+-----------------------------------------------------------------------
+USER
+-----------------------------------------------------------------------
+add all the conversations in this session in conversation folder with file session1.txt
+
+
+-----------------------------------------------------------------------
+CLAUDE
+-----------------------------------------------------------------------
+[Created conversation/session1.txt (this file).]
+
+END OF SESSION 1

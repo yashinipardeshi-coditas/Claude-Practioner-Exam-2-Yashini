@@ -12,7 +12,7 @@ module.exports = (db) => {
   r.post('/:id/transition', (req, res) => res.json(svc.transitionIncident(db, req.params.id, req.body)));
   r.get('/:id/postmortem', (req, res) => {
     const inc = svc.getIncident(db, req.params.id);
-    if (inc.status !== 'Resolved') throw new HttpError(409, 'Postmortem is available only for Resolved incidents');
+    if (inc.status !== 'Resolved') throw new HttpError(400, 'Postmortem is available only for Resolved incidents');
     res.json({ markdown: buildPostmortem(inc, inc.log) });
   });
   return r;

@@ -33,13 +33,13 @@ test('valid transitions set resolved_at', async () => {
 test('illegal transitions rejected, state unchanged, no log', async () => {
   const { app, db } = setup();
   const { body } = await mk(app);
-  for (const s of ['Mitigated', 'Resolved', 'Open']) assert.equal((await step(app, body.id, s)).status, 409);
+  for (const s of ['Mitigated', 'Resolved', 'Open']) assert.equal((await step(app, body.id, s)).status, 400);
   for (const s of ['resolved', 'Closed', '', undefined, 5]) assert.equal((await step(app, body.id, s)).status, 400);
   assert.equal(db.prepare('SELECT status FROM incidents').get().status, 'Open');
   assert.equal(db.prepare('SELECT COUNT(*) n FROM incident_log').get().n, 1);
   await resolve(app, body.id);
-  assert.equal((await step(app, body.id, 'Resolved')).status, 409);
-  assert.equal((await step(app, body.id, 'Mitigated')).status, 409);
+  assert.equal((await step(app, body.id, 'Resolved')).status, 400);
+  assert.equal((await step(app, body.id, 'Mitigated')).status, 400);
 });
 test('404s and malformed ids', async () => {
   const { app } = setup();
@@ -63,7 +63,7 @@ test('severity change logged, no-op ignored, blocked after Resolved', async () =
   assert.equal((await request(app).patch(url).send({ severity: 'SEV9', actorId: 1 })).status, 400);
   assert.equal((await request(app).patch(url).send({ actorId: 1 })).status, 400);
   await resolve(app, body.id);
-  assert.equal((await request(app).patch(url).send({ severity: 'SEV3', actorId: 1 })).status, 409);
+  assert.equal((await request(app).patch(url).send({ severity: 'SEV3', actorId: 1 })).status, 400);
 });
 test('PATCH cannot change status', async () => {
   const { app } = setup();
@@ -116,7 +116,7 @@ test('restart does not reseed', () => {
 test('postmortem gated, deterministic, complete', async () => {
   const { app } = setup();
   const { body } = await mk(app, { description: 'line1\n# not a heading' });
-  assert.equal((await request(app).get(`/api/incidents/${body.id}/postmortem`)).status, 409);
+  assert.equal((await request(app).get(`/api/incidents/${body.id}/postmortem`)).status, 400);
   await resolve(app, body.id);
   const a = await request(app).get(`/api/incidents/${body.id}/postmortem`);
   const b = await request(app).get(`/api/incidents/${body.id}/postmortem`);

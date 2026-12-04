@@ -53,7 +53,7 @@ function updateIncident(db, rawId, body = {}) {
   if (fields.includes('severity')) clean.severity = v.severity(body.severity);
   db.transaction(() => {
     const cur = findIncident(db, rawId);
-    if (cur.status === 'Resolved') throw new HttpError(409, 'Resolved incidents cannot be edited');
+    if (cur.status === 'Resolved') throw new HttpError(400, 'Resolved incidents cannot be edited');
     const changed = Object.entries(clean).filter(([k, val]) => cur[k] !== val);
     if (!changed.length) return;
     const ts = now();
@@ -72,9 +72,9 @@ function transitionIncident(db, rawId, body = {}) {
   const target = v.status(body.targetStatus);
   db.transaction(() => {
     const cur = findIncident(db, rawId);
-    if (cur.status === 'Resolved') throw new HttpError(409, 'Resolved incidents cannot change state');
+    if (cur.status === 'Resolved') throw new HttpError(400, 'Resolved incidents cannot change state');
     if (NEXT_STATUS[cur.status] !== target) {
-      throw new HttpError(409, `Illegal transition ${cur.status} -> ${target}; next step is ${NEXT_STATUS[cur.status]}`);
+      throw new HttpError(400, `Illegal transition ${cur.status} -> ${target}; next step is ${NEXT_STATUS[cur.status]}`);
     }
     const ts = now();
     db.prepare('UPDATE incidents SET status = ?, updated_at = ?, resolved_at = ? WHERE id = ?')

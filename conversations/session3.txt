@@ -1,0 +1,60 @@
+SESSION 3 - Plan.md drafting
+============================
+Note: this is a written record of the session's messages (user prompts and
+Claude's replies, tool use summarised), not a raw tool export.
+
+[User]
+Based on Requirements.md and decisions.md write a detailed Plan.md include goal, architecture, step-by-step implementation, dependencies
+
+[Claude]
+Read Requirements.md, decission.md (the file name is spelled that way) and scenario.txt, then wrote Plan.md in the project root.
+
+Contents of the first version:
+- Goal: the Incident Tracker from Requirements.md, with the fixed stack decisions (React + Node/Express + SQLite, seeded user picker, template postmortem, only lifecycle/severity + postmortem in scope), the 75-minute constraint and the definition of done.
+- Architecture: diagram, repo layout (client/, server/, conversations/), data model (users, incidents, append-only incident_log), API table with error codes, and design rules (one transaction per write plus log row, pure postmortem function, escaped output, createApp(db) for in-memory tests).
+- Step-by-step implementation: Steps 0-7 with time estimates (setup, server foundation, incident API, postmortem generator, server tests, React client, integration check, docs and submission), with session-export checkpoints marked.
+- Dependencies: express, better-sqlite3, supertest, node:test, react, react-dom, vite, @vitejs/plugin-react; Node 20+.
+- Extras: requirement traceability table and a risks table.
+
+Summary given to the user:
+- Two choices were Claude's own: fall back to the built-in node:sqlite if better-sqlite3 fails to install, and return 409 for edits to a resolved incident.
+- Requirements.md section 3 recommends adding the four out-of-scope features; Plan.md keeps to the Round 2 decision and leaves them out.
+
+[User]
+Also include Edge-cases in plan.md
+
+[Claude]
+Added a new section 5 "Edge cases" to Plan.md with nine groups of tables (edge case -> expected behaviour):
+- Lifecycle and transitions (skips, backwards, same state, from Resolved, bad target, concurrent advances, stale UI, resolved_at)
+- Severity and field edits (invalid values, no-op change, edits after Resolved, empty PATCH, unknown fields, raise then lower)
+- Input validation (empty/whitespace/oversized/non-string input, malformed JSON, Unicode, HTML, SQL metacharacters, Markdown characters)
+- Users and actor handling (missing/unknown actor, stale or unavailable localStorage, switching users, users list failure)
+- IDs, lookups and listing (bad ids, empty list, same-second ordering, no pagination)
+- Status-change log (rollback on failure, ordering by id, no edit/delete path, no log row for rejected requests)
+- Postmortem (gate before Resolved, no severity changes, instant resolves, long durations, identical output on repeat, placeholders, UTC)
+- Infrastructure and runtime (first start, idempotent restart, port in use, corrupt DB, backend down, parallel tests)
+- UI-specific (no user selected, Resolved incident, deep links, double submit, long titles, error banner)
+Cases that get an automated test are marked with a test tube symbol, and Step 4 now lists them as a test group. Traceability and Risks were renumbered to sections 6 and 7.
+
+Summary given to the user:
+- Three behaviours were Claude's own calls: a same-severity change is a silent no-op with no log entry; peak severity means the highest severity ever logged (SEV1 is highest); unknown PATCH fields are ignored or rejected, and status changes only through /transition.
+
+[User]
+If there are any assumptions you hold metions them in the file
+
+[Claude]
+Appended section 8 "Assumptions" to Plan.md:
+- Carried over from Requirements.md: A1 (fixed seeded users), A3 (postmortem narrative filled in outside the app), A4 (one creator, no assignee).
+- Added by the plan:
+  - Product behaviour P1-P9 (any user can edit any incident; edits blocked after Resolved; same-severity change is a no-op; peak severity definition; per-state durations from log timestamps; UTC; integer DB id; no delete/reopen/pagination; GET incident returns the log, list does not).
+  - API conventions P10-P12 (409 for illegal transitions and edits on Resolved, 400 for invalid input; actorId in the JSON body; limits of 200 characters for title and 5000 for description).
+  - Technology T1-T6 (Node 20+, better-sqlite3 with node:sqlite fallback, Vite, node:test with supertest and no client tests, single port via npm start, SQLite file in server/data/ and git-ignored, single process).
+  - Process S1-S5 (time estimates total about 70 minutes with little slack; session exports are made by the user; numbering gaps in Requirements.md assumed deliberate; decission.md keeps its spelling; out-of-scope features stay excluded).
+
+Summary given to the user: two assumptions to check first are P1 (any user can edit any incident, which Requirements.md does not state) and S3 (missing FR-13, NFR-1/5 and AC-4/8 treated as intentional removals).
+
+[User]
+add all the conversations in this session in conversation folder with file session3.txt
+
+[Claude]
+Checked that conversations/ exists (it already held session2.txt), looked at the format of session2.txt, and wrote this file as conversations/session3.txt.
