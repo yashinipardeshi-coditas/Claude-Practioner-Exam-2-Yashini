@@ -104,7 +104,8 @@ CLAUDE
 
 I created decission.md with all 8 questions, the options offered and your answers. They're grouped into the first round and the scope/postmortem follow-up. It ends with a summary table of the decisions. I haven't committed it.
 
-
+-----------------------------------------------------------------------
+Note: README.md was written at the end of the project, though it was done in Session1, as the Session1 was for general conversation.
 -----------------------------------------------------------------------
 USER
 -----------------------------------------------------------------------
